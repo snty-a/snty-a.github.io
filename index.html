@@ -1,23 +1,591 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://mincloud-chat.app.workbuddy.host/?sharecode=XDBD7JX4LV">
-<title>MinCloud AI</title>
-<script>location.replace("https://mincloud-chat.app.workbuddy.host/?sharecode=XDBD7JX4LV");</script>
-<style>
-  html,body{height:100%;margin:0;background:#f6f7fb;color:#1f2333;font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-  .box{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
-  .dot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#4f7cff,#7a5cff)}
-  a{color:#3558e6;word-break:break-all}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云栖屿 · SNTY 原版生存服务器</title>
+<meta name="description" content="云栖屿 SNTY 是一台 Minecraft 1.21.11 原版生存服务器：平滑石英湖心主城、领地保护、空岛同服、防熊回滚，Java 与基岩版双端互通。地址 k1.minekuai.com:21176。">
+<meta name="theme-color" content="#061319">
+<meta property="og:title" content="云栖屿 · SNTY 原版生存服务器">
+<meta property="og:description" content="在石英与云海之间，留一座岛给慢慢生活的人。Java 1.21.11 · 基岩互通 · 不卖数值。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/plate-west.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
-  <div class="box">
-    <div class="dot"></div>
-    <div>正在前往 MinCloud AI…</div>
-    <div><a href="https://mincloud-chat.app.workbuddy.host/?sharecode=XDBD7JX4LV">如果没有自动跳转，请点这里</a></div>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-quartz" viewBox="0 0 24 24"><path d="M12 2 4 9l8 13 8-13-8-7Z"/><path d="m4 9 8 3 8-3M12 12v10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-island" viewBox="0 0 24 24"><path d="M3 15h18M5 15l2 4h10l2-4M7 11h10l2 4H5l2-4Z"/><path d="M9 11V7m6 4V5M8 7h8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 9"/><path d="M4 4v5h5M12 8v4l3 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14m6-12v14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="云栖屿 SNTY 首页">
+      <img class="brand-icon" src="assets/icon.png" width="40" height="40" alt="云栖屿服务器图标">
+      <span class="brand-text">
+        <strong>云栖屿</strong>
+        <small>SNTY · 原版生存</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#world">地图</a>
+      <a href="#plates">图版</a>
+      <a href="#gameplay">玩法</a>
+      <a href="#stack">清单</a>
+      <a href="#join">进服</a>
+      <a href="#faq">问答</a>
+      <a href="https://yunqiyu-snty.app.workbuddy.host/account/?sharecode=5THPIFNEXU" style="color:#5ee7ff;font-weight:700">玩家账户</a>
+    </nav>
+    <div class="nav-right">
+      <a class="live-pill" href="#join" title="服务器在线状态">
+        <span class="status-dot online" id="statusDot"></span>
+        <span class="live-text" id="statusText">在线</span>
+      </a>
+      <button class="btn btn-ghost nav-copy" type="button" data-copy="k1.minekuai.com:21176" data-toast="Java 地址已复制">
+        <svg class="ico"><use href="#i-copy"/></svg>
+        <span>复制地址</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#world">世界地图</a>
+  <a href="#plates">四张图版</a>
+  <a href="#gameplay">玩法特色</a>
+  <a href="#stack">插件清单</a>
+  <a href="#join">进服方式</a>
+  <a href="#rules">岛上规矩</a>
+  <a href="#faq">常见问题</a>
+  <a href="https://yunqiyu-snty.app.workbuddy.host/account/?sharecode=5THPIFNEXU">玩家账户 / 登录</a>
+  <div class="mobile-menu-foot">
+    <button class="btn btn-solid" type="button" data-copy="k1.minekuai.com:21176" data-toast="Java 地址已复制">复制 Java 地址</button>
+    <button class="btn btn-ghost-dark" type="button" data-copy="hazelridge.wdn.gg:443" data-toast="基岩地址已复制">复制基岩地址</button>
+  </div>
+</div>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-map" id="heroMap"></div>
+    <div class="hero-grid"></div>
+    <div class="cloud cloud-a"></div>
+    <div class="cloud cloud-b"></div>
+    <div class="cloud cloud-c"></div>
+    <canvas class="motes" id="motes"></canvas>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>
+        <span class="eyebrow-dot"></span>
+        Minecraft 原版生存 · Java 1.21.11 · 与基岩版互通
+      </p>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-title" aria-label="云栖屿">
+          <span class="ch" style="--i:0">云</span><span class="ch" style="--i:1">栖</span><span class="ch" style="--i:2">屿</span>
+        </h1>
+        <span class="seal" aria-hidden="true"><span>云</span><span>屿</span></span>
+      </div>
+
+      <p class="hero-lead" data-reveal style="--d:.45s">
+        在石英与云海之间，留一座岛给慢慢生活的人。出生在平滑石英砌成的湖心主城，出了城就是大片没被动过的原版地貌——自己圈地、慢慢盖房，没有人催你氪金。
+      </p>
+
+      <div class="hero-actions" data-reveal style="--d:.55s">
+        <button class="ip-ticket" type="button" data-copy="k1.minekuai.com:21176" data-toast="Java 地址已复制">
+          <span class="ip-ticket-meta">Java 地址</span>
+          <span class="ip-ticket-value">k1.minekuai.com<span class="port">:21176</span></span>
+          <span class="ip-ticket-copy"><svg class="ico"><use href="#i-copy"/></svg></span>
+        </button>
+        <a class="btn btn-text" href="#world">
+          打开世界地图
+          <svg class="ico"><use href="#i-arrow-d"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal style="--d:.3s">
+      <div class="lens" id="lens">
+        <div class="lens-ring" aria-hidden="true"></div>
+        <div class="lens-ticks" aria-hidden="true"></div>
+        <span class="compass compass-n">N</span>
+        <div class="lens-disc">
+          <img src="assets/lens-city.jpg" width="720" height="720" alt="云栖屿主城实景俯瞰地图：环城运河与放射状街道围绕中心广场">
+          <div class="lens-scan" aria-hidden="true"></div>
+          <div class="lens-vignette" aria-hidden="true"></div>
+          <div class="lens-cross" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="lens-tag lens-tag-1"><span class="tag-dot"></span>石英湖心主城 · 实景渲染</div>
+        <div class="lens-tag lens-tag-2">主城俯瞰 · 取自服务器真实世界渲染</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <a class="scroll-cue" href="#world" aria-label="向下滚动">
+      <span class="scroll-line"></span>
+      <span>往下看</span>
+    </a>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>平滑石英主城</span><i>✦</i><span>领地保护</span><i>✦</i><span>空岛同服</span><i>✦</i><span>随机传送</span><i>✦</i><span>防熊回滚</span><i>✦</i><span>TAB 计分板</span><i>✦</i><span>酿酒与称号</span><i>✦</i><span>JAVA × 基岩互通</span><i>✦</i>
+        <span>平滑石英主城</span><i>✦</i><span>领地保护</span><i>✦</i><span>空岛同服</span><i>✦</i><span>随机传送</span><i>✦</i><span>防熊回滚</span><i>✦</i><span>TAB 计分板</span><i>✦</i><span>酿酒与称号</span><i>✦</i><span>JAVA × 基岩互通</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORLD ============ -->
+<section class="section world" id="world">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">世界地图</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">把整座岛，<br>摊开给你看。</h2>
+        <p class="sec-desc">底图取自服务器的真实世界渲染。主城之外，还有红岩台地、雪原林海和大片没动过的大陆——拖动平移，滚轮缩放，或者点一个标记，直接飞过去。</p>
+      </div>
+    </div>
+
+    <div class="atlas-grid">
+      <div class="atlas-stage" data-reveal>
+        <div class="atlas-bar">
+          <div class="atlas-bar-left">
+            <span class="chip chip-live"><i></i>主世界</span>
+            <span class="atlas-source">实景渲染 · 1 格 = 1 像素</span>
+          </div>
+          <div class="atlas-tools" role="group" aria-label="地图控制">
+            <button type="button" id="mapOut" aria-label="缩小地图"><svg class="ico"><use href="#i-minus"/></svg></button>
+            <button type="button" id="mapIn" aria-label="放大地图"><svg class="ico"><use href="#i-plus"/></svg></button>
+            <button type="button" id="mapReset" aria-label="回到全图"><svg class="ico"><use href="#i-reset"/></svg></button>
+          </div>
+        </div>
+        <div class="atlas-view" id="atlasView" aria-label="云栖屿世界地图，可拖动和缩放">
+          <div class="atlas-pan" id="atlasPan">
+            <img id="atlasImg" src="assets/map-world.jpg" width="2096" height="2096" alt="云栖屿服务器主世界俯视地图，包含石英主城、红岩台地、沙漠、雪原和海洋">
+          </div>
+          <div class="atlas-grid-lines" aria-hidden="true"></div>
+          <div class="atlas-markers" id="atlasMarkers"></div>
+          <span class="atlas-north" aria-hidden="true">N <i>↑</i></span>
+          <div class="atlas-corner tl" aria-hidden="true"></div>
+          <div class="atlas-corner br" aria-hidden="true"></div>
+          <div class="atlas-foot">
+            <span class="coord-readout" id="coordReadout">X +0048 · Z −0009</span>
+            <span class="atlas-hint">拖拽平移 · 滚轮缩放</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="atlas-side" data-reveal style="--d:.12s">
+        <div class="atlas-index-head">
+          <span class="label">地点</span>
+          <span class="index-count">共 4 处</span>
+        </div>
+        <ol class="atlas-list" id="atlasList"></ol>
+
+        <div class="atlas-info" id="atlasInfo">
+          <div class="atlas-info-top">
+            <h3 id="infoName">石英湖心主城</h3>
+          </div>
+          <p class="atlas-info-desc" id="infoDesc">出生点。平滑石英铺成的环岛广场，环形运河和放射状街道把一圈房屋串在一起，已整体划为受保护领地。</p>
+          <div class="atlas-info-tags" id="infoTags"></div>
+          <div class="atlas-info-foot">
+            <span class="coord" id="infoCoords">X +0048 · Z −0009</span>
+            <span class="atlas-place" id="infoDist">主城中心</span>
+          </div>
+        </div>
+
+        <a class="atlas-ext" href="https://minekuai.com/map/aw4wd3s10b" target="_blank" rel="noopener">
+          <span>在麦块联机打开实时地图</span>
+          <svg class="ico"><use href="#i-ext"/></svg>
+        </a>
+        <p class="atlas-note">地图底图由麦块联机公开地图渲染，版权归服务器所有。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATES (foldout) ============ -->
+<section class="section plates-sec" id="plates">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">世界图版</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">四张图版，<br>摊开看。</h2>
+        <p class="sec-desc">主城、北面红岩台地、东南雪原、西面林湖——都是服务器真实世界渲染的切片。指针移上去，图版会像手风琴一样折开；点一下，就在麦块的实时地图里打开。</p>
+      </div>
+    </div>
+
+    <div class="foldout" data-reveal>
+      <taste-paper class="plates-fold" aria-label="云栖屿四张世界图版，可左右滑动，指到哪张就摊开哪张">
+        <a href="https://minekuai.com/map/aw4wd3s10b" target="_blank" rel="noopener"><img src="assets/plate-city.jpg" width="640" height="480" alt="石英湖心主城地图切片：环城运河、放射街道与中心广场" loading="lazy"></a>
+        <a href="https://minekuai.com/map/aw4wd3s10b" target="_blank" rel="noopener"><img src="assets/plate-mesa.jpg" width="720" height="540" alt="北面红岩台地地图切片：赤红陶瓦台地、峡谷与沙漠" loading="lazy"></a>
+        <a href="https://minekuai.com/map/aw4wd3s10b" target="_blank" rel="noopener"><img src="assets/plate-snow.jpg" width="720" height="540" alt="东南雪原地图切片：雪原、针叶林与灰色山脊" loading="lazy"></a>
+        <a href="https://minekuai.com/map/aw4wd3s10b" target="_blank" rel="noopener"><img src="assets/plate-west.jpg" width="1040" height="780" alt="西面林湖地图切片：未开发的森林、山地与零星湖泊" loading="lazy"></a>
+      </taste-paper>
+      <p class="foldout-hint">把指针移到某一张上，或按 Tab 逐张看；手机上左右滑动。点图版去麦块看原图。</p>
+    </div>
+
+    <div class="plate-notes">
+      <article><h3>石英湖心主城</h3><p>平滑石英铺成的环岛广场，环形运河、放射大街与一圈整齐的房屋。出生点就在广场正中。</p></article>
+      <article><h3>红岩台地与沙海</h3><p>主城北面，赤红陶瓦一层层叠成台地与峡谷，旁边是没人动过的沙丘和河湾。</p></article>
+      <article><h3>雪原林海</h3><p>再往远走是雪原和针叶林，雪线、云杉与灰色山脊连成一片，适合盖间安静的屋子。</p></article>
+      <article><h3>西面林湖</h3><p>正西方向大片没开发的原版森林、山地和零星湖泊，圈一块地慢慢经营最合适。</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAMEPLAY ============ -->
+<section class="section gameplay" id="gameplay">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">玩法</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">不卖数值，<br>把世界交给你。</h2>
+        <p class="sec-desc">一台 1.21.11 的 Paper 原版生存服。插件只做保护、交通和一点闲趣，不影响原版节奏；商店里没有付费道具，也没有出售的装备。</p>
+      </div>
+    </div>
+
+    <div class="bento">
+      <article class="card card-feature" data-reveal>
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-body">
+          <h3>原版生存<br>不卖数值</h3>
+          <p>没有付费道具，也没有商店出售装备和物资。想造什么，自己撸树挖矿；想走多远，地图已经替你铺好。资源都从双手里来，慢一点也没关系。</p>
+        </div>
+        <ul class="feat-chips">
+          <li>原版机制</li><li>零付费数值</li><li>手动劳动所得</li><li>1.21.11</li>
+        </ul>
+      </article>
+
+      <article class="card card-wide" data-reveal style="--d:.08s">
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-icon"><svg><use href="#i-shield"/></svg></div>
+        <h3>圈一块自己的地</h3>
+        <p>Dominion 领地系统。野外自建领地，保护房子、箱子和农田；主城已经整体划成受保护领地，访客可以参观，不能乱动。</p>
+      </article>
+
+      <article class="card" data-reveal style="--d:.12s">
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-icon"><svg><use href="#i-quartz"/></svg></div>
+        <h3>石英湖心主城</h3>
+        <p>平滑石英铺成的环岛主城，环形运河与放射街道围着中心广场，一圈房屋沿湖排开。</p>
+      </article>
+
+      <article class="card" data-reveal style="--d:.16s">
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-icon"><svg><use href="#i-island"/></svg></div>
+        <h3>想静一静？去空岛</h3>
+        <p>BentoBox 空岛世界独立运行，和主世界互不打扰。想体验空岛，进服后找管理员安排。</p>
+      </article>
+
+      <article class="card" data-reveal style="--d:.2s">
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-icon"><svg><use href="#i-history"/></svg></div>
+        <h3>被熊了，可以回滚</h3>
+        <p>CoreProtect 记录每一次方块变动。房子被拆、箱子被偷，查得到时间、查得到人，也能把建筑恢复原样。</p>
+      </article>
+
+      <article class="card card-extras" data-reveal style="--d:.08s">
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-icon"><svg><use href="#i-spark"/></svg></div>
+        <h3>闲下来也有事做</h3>
+        <p>BreweryX 酿酒、GSit 坐下躺下、PlayerTitle 称号、SkinsRestorer 皮肤、SimpleRTP 随机传送、QuickShop 箱子小铺，还有进服自动显示的 TAB 计分板。</p>
+        <ul class="feat-chips">
+          <li>酿酒</li><li>坐下</li><li>称号</li><li>皮肤</li><li>随机传送</li><li>箱子小铺</li><li>计分板</li>
+        </ul>
+      </article>
+
+      <article class="card card-world" data-reveal style="--d:.12s">
+        <div class="card-spot" aria-hidden="true"></div>
+        <div class="card-world-map" aria-hidden="true"></div>
+        <div class="card-world-main">
+          <span class="big-num"><span data-count="16129">0</span></span>
+          <span class="big-unit">个区块已预生成</span>
+        </div>
+        <h3>出门不用等区块</h3>
+        <p>主城周围 2000 × 2000 的范围已经全部预生成，36 个 region 文件提前落盘。跑图、找地、建家都顺滑得多。</p>
+        <div class="card-world-foot">
+          <span><b>2000²</b> 方块范围</span>
+          <span><b>36</b> 个 region 文件</span>
+          <span><b>Chunky</b> 提前跑完</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK / PLUGINS ============ -->
+<section class="section stack" id="stack">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">插件清单</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">29 个插件，<br>没一个卖数值。</h2>
+        <p class="sec-desc">这是后台实际加载的插件，按用途分三组列出来。做什么、管哪一块，名字旁边写得清楚；原版生存该有的手感没有被插件改掉。</p>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-col" data-reveal>
+        <h3>保护与秩序</h3>
+        <ul>
+          <li><b>CoreProtect</b><span>记录每一次方块变动，被拆被偷可以查证、可以回滚</span></li>
+          <li><b>Dominion</b><span>圈地保护房子、箱子与农田，主城整体划为受保护领地</span></li>
+          <li><b>AuthMe</b><span>进服注册与登录，挡住没登录的人乱动</span></li>
+          <li><b>LuckPerms</b><span>管理权限分组</span></li>
+          <li><b>WorldEdit</b><span>管理员的建筑编辑工具</span></li>
+        </ul>
+      </div>
+      <div class="stack-col" data-reveal style="--d:.08s">
+        <h3>跨端与跑图</h3>
+        <ul>
+          <li><b>Geyser-Spigot</b><span>让基岩版玩家连进 Java 服</span></li>
+          <li><b>Floodgate</b><span>基岩账号不用 Java 正版验证也能登录</span></li>
+          <li><b>ViaVersion · ViaBackwards</b><span>让旧版 Java 客户端也能进服</span></li>
+          <li><b>Chunky</b><span>提前把主城周围的区块生成好</span></li>
+          <li><b>TAB</b><span>进服自动显示的计分板与玩家列表</span></li>
+          <li><b>SimpleRTP</b><span>随机传送，出门找地快一点</span></li>
+        </ul>
+      </div>
+      <div class="stack-col" data-reveal style="--d:.16s">
+        <h3>建筑与生活</h3>
+        <ul>
+          <li><b>BentoBox · BSkyBlock</b><span>独立运行的空岛世界</span></li>
+          <li><b>Multiverse-Core</b><span>多世界管理，起床大厅单独放在一个空岛世界里</span></li>
+          <li><b>BreweryX</b><span>酿酒</span></li>
+          <li><b>GSit</b><span>坐下、躺下</span></li>
+          <li><b>PlayerTitle</b><span>称号</span></li>
+          <li><b>SkinsRestorer</b><span>显示玩家皮肤</span></li>
+          <li><b>QuickShop-Hikari</b><span>玩家自己摆的箱子小铺</span></li>
+          <li><b>EasyGuiShop</b><span>菜单式商店</span></li>
+          <li><b>SntyPanel</b><span>游戏内服务器面板与状态页</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="stack-note" data-reveal>其余为基础组件：LiteSignIn、PublicBin、SunLight、ViewSlimeChunk、PlaceholderAPI、Vault、ProtocolLib、nightcore。</p>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="section join" id="join">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">进服</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">推开岛门，<br>只需三步。</h2>
+        <p class="sec-desc">Java 版和基岩版用不同的入口进同一座岛。选你手上的版本，复制地址，注册，然后开玩。</p>
+      </div>
+    </div>
+
+    <div class="join-panel" data-reveal>
+      <div class="join-tabs" role="tablist" aria-label="选择客户端版本">
+        <button class="join-tab is-active" type="button" role="tab" aria-selected="true" data-tab="java">
+          <span class="tab-ico">J</span>
+          <span><b>Java 版</b><small>PC · 1.21.11</small></span>
+        </button>
+        <button class="join-tab" type="button" role="tab" aria-selected="false" data-tab="bedrock">
+          <span class="tab-ico">B</span>
+          <span><b>基岩版</b><small>手机 / Win10·11 / 主机</small></span>
+        </button>
+        <span class="join-tab-thumb" aria-hidden="true"></span>
+      </div>
+
+      <div class="join-body">
+        <div class="join-left">
+          <span class="join-label" id="joinAddrLabel">Java 版地址</span>
+          <div class="big-addr">
+            <div class="addr-main">
+              <span class="addr-host" id="joinHost">k1.minekuai.com</span>
+              <span class="addr-port" id="joinPort">21176</span>
+            </div>
+            <button class="addr-copy" type="button" id="joinCopy" data-copy="k1.minekuai.com:21176" data-toast="地址已复制">
+              <svg class="ico"><use href="#i-copy"/></svg>
+              <span>复制地址</span>
+            </button>
+          </div>
+          <div class="join-chips" id="joinChips"></div>
+          <p class="join-note" id="joinNote">首次进服先注册，之后每次进服登录。忘记密码直接找管理员。</p>
+          <div class="join-extra" id="joinExtra"></div>
+        </div>
+
+        <ol class="join-steps" id="joinSteps"></ol>
+      </div>
+
+      <div class="join-foot">
+        <span><i class="dot-aqua"></i>进服自动显示计分板，输入 <code>/sb</code> 可开关</span>
+        <span><i class="dot-gold"></i>死亡后统一回主城出生点重生</span>
+        <span><i class="dot-paper"></i>管理员：Yingel · xhssnty</span>
+        <a href="https://qm.qq.com/q/URs7AWOAi2" target="_blank" rel="noopener"><i class="dot-qq"></i>玩家群「生存」2161021206 · 点击加群</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RULES (printed notice) ============ -->
+<section class="section rules-sec" id="rules">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">岛上规矩</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">规矩不多，<br>但请守好。</h2>
+        <p class="sec-desc">没有复杂的条款，只有五条让大家都玩得舒服的约定。遇到了，管理员很温柔，直接找他说。</p>
+      </div>
+    </div>
+
+    <ol class="rule-list" data-reveal>
+      <li><h3>不拆别人的家，也不动别人的箱子。</h3><p>看到喜欢的建筑，拍照就好；公共设施也请手下留情。</p></li>
+      <li><h3>禁止外挂、作弊、透视、脚本挂机。</h3><p>原版生存靠双手，破坏公平的行为会被处理。</p></li>
+      <li><h3>聊天友善：不刷屏、不发广告、不引战。</h3><p>岛不大，大家抬头不见低头见，好好说话。</p></li>
+      <li><h3>主城与公共建筑请勿破坏。</h3><p>主城领地已经开启保护，但仍请不要尝试破坏或占用。</p></li>
+      <li><h3>有 bug 或有人违规，直接找管理员。</h3><p>被拆被偷别慌，CoreProtect 有记录，可以查、可以回滚。</p></li>
+    </ol>
+
+    <div class="rules-sign" data-reveal>
+      <img src="assets/icon.png" width="36" height="36" alt="">
+      <span>管理员 <b>Yingel · xhssnty</b> · 进服后有需要直接说</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq-sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-side">
+        <span class="sec-label">常见问题</span>
+      </div>
+      <div class="sec-main">
+        <h2 class="sec-title">还有疑问，<br>先看这里。</h2>
+        <p class="sec-desc">问得最多的几件事：卖不卖东西、怎么注册、基岩怎么进、低版本能不能来、被熊了怎么办。</p>
+      </div>
+    </div>
+
+    <div class="faq" data-reveal style="--d:.1s">
+      <div class="faq-list" id="faqList">
+          <div class="faq-item is-open">
+            <button class="faq-q" type="button" aria-expanded="true"><span>这是原版服吗？会不会卖东西？</span><i></i></button>
+            <div class="faq-a"><div><p>核心是 1.21.11 Paper 原版生存，插件只做保护、交通和一点趣味功能。不卖数值、不卖装备，资源全靠自己动手；箱子里卖的只有玩家自己摆的小铺。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>进服需要注册吗？忘记密码怎么办？</span><i></i></button>
+            <div class="faq-a"><div><p>需要。首次进服执行 <code>/register 密码 密码</code>，之后每次进服执行 <code>/login 密码</code>。忘记密码直接找管理员（Yingel / xhssnty）重置。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>计分板挡视线怎么办？</span><i></i></button>
+            <div class="faq-a"><div><p>每位玩家进服都会默认显示计分板。不想看的话输入 <code>/sb</code> 关闭，再输入一次 <code>/sb</code> 打开。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>基岩版要什么版本？怎么进？</span><i></i></button>
+            <div class="faq-a"><div><p>基岩版 26.40 以上可以连接，26.50 以上对 NetherNet 支持更完整。在「添加服务器」里填地址 <code>hazelridge.wdn.gg</code>、端口 <code>443</code>；也可以直接打开上方 Warden 页面点 Play now / Add to server list。Windows 端页面会提示使用 Minecraft Preview（页面标注版本 26.51）。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>低版本 Java 客户端能进吗？</span><i></i></button>
+            <div class="faq-a"><div><p>能。服务器装了 ViaVersion + ViaBackwards，大约 1.10 到最新版本都可以进，推荐使用 1.21.11。版本太低时部分新音效、粒子等细节会缺失，但不影响正常游玩。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>怎么圈地？被拆家怎么办？</span><i></i></button>
+            <div class="faq-a"><div><p>用 Dominion 建领地保护自己的房子和箱子，主城已整体划为受保护领地。发现被拆被偷，请在游戏里联系管理员，CoreProtect 有记录，可以查证并回滚。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>服务器最多能进多少人？</span><i></i></button>
+            <div class="faq-a"><div><p>当前上限 110 人，与联机大厅显示一致。人数上限跟主机套餐档位有关，等以后真的不够用了再升级。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>起床战争大厅怎么去？</span><i></i></button>
+            <div class="faq-a"><div><p>主城广场西侧有一块 2×2 的雕纹石英台，旁边立着木牌，踩上去就会传送到独立的空岛大厅（冒险模式，岛上的树和建筑碰不掉）；大厅里也有一块同样的石英台，踩上去就回到主城广场。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span>有玩家群吗？怎么加入？</span><i></i></button>
+            <div class="faq-a"><div><p>有的。QQ 群「生存」，群号 <b>2161021206</b>，可以直接 <a href="https://qm.qq.com/q/URs7AWOAi2" target="_blank" rel="noopener">点这里加群</a>。开服通知、活动、找人一起玩都在群里说。</p></div></div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/icon.png" width="48" height="48" alt="">
+        <div><strong>云栖屿 · SNTY</strong><small>YUNQIYU · 原版生存</small></div>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#world">世界地图</a>
+        <a href="#plates">四张图版</a>
+        <a href="#gameplay">玩法特色</a>
+        <a href="#stack">插件清单</a>
+        <a href="#join">进服方式</a>
+        <a href="#rules">岛上规矩</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="foot-addr">
+        <button type="button" data-copy="k1.minekuai.com:21176" data-toast="Java 地址已复制"><span>JAVA</span>k1.minekuai.com:21176</button>
+        <button type="button" data-copy="hazelridge.wdn.gg:443" data-toast="基岩地址已复制"><span>基岩</span>hazelridge.wdn.gg:443</button>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 云栖屿 · SNTY　Paper 1.21.11 · Geyser + Floodgate</span>
+      <span>地图底图：麦块联机公开地图　管理员：Yingel · xhssnty　<a href="https://qm.qq.com/q/URs7AWOAi2" target="_blank" rel="noopener">QQ 群 2161021206</a></span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+  <div class="foot-word" aria-hidden="true">云栖屿</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/paper.js" defer></script>
+<script src="js/main.js"></script>
+<script>
+/* 云服务登录回调（微信/WorkBuddy 授权）统一落到本站根路径，再带到玩家账户中心处理 */
+(function () {
+  var q = location.search;
+  if (/[?&](code|error)=/.test(q)) location.replace('account/' + q);
+})();
+</script>
 </body>
 </html>
